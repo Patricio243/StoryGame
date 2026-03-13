@@ -105,7 +105,8 @@ script = ExtResource("2_gk6dx")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FlipNode" unique_id=320623561]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_xpcdj")
-animation = &"WALK"
+animation = &"IDLE"
+autoplay = "IDLE"
 script = ExtResource("4_jhyir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=580847581]

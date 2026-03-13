@@ -12,7 +12,9 @@ const LAND:String = "FREE/LAND"
 
 #region TIED
 const TIED:String = "TIED"
+const STRUGGLE:String = "STRUGGLE"
+#endregion
+
 const HURT:String = "HURT"
 const INVULNERABILITY:String = "INVULNERABILITY"
 const CROUCH:String = "CROUCH"
-#endregion
