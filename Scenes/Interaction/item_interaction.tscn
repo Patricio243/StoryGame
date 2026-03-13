@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dbkpx0ian4f5t"]
+
+[ext_resource type="Script" uid="uid://cws7dqiot3da5" path="res://Scenes/Interaction/item_interaction.gd" id="1_6s0nc"]
+[ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://icon.svg" id="2_do8nc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_do8nc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_do8nc")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hn0h"]
+size = Vector2(180, 172)
+
+[node name="Item Interaction" type="AnimatedSprite2D" unique_id=2108175846]
+modulate = Color(1, 1, 0.18039216, 1)
+sprite_frames = SubResource("SpriteFrames_do8nc")
+animation = &"IDLE"
+script = ExtResource("1_6s0nc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=81870666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2129624186]
+shape = SubResource("RectangleShape2D_3hn0h")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cftfqmncmhj1"]
+
+[ext_resource type="Script" uid="uid://cnbtydgibj328" path="res://Scenes/Interaction/dialog_interaction.gd" id="1_onydv"]
+
+[node name="Dialog Interaction" type="Area2D" unique_id=914313388]
+script = ExtResource("1_onydv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2077497093]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

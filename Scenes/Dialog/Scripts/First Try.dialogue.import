@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://brcrr08skkda0"
+path="res://.godot/imported/First Try.dialogue-74d73affa66e5b97f6536d50005782b0.tres"
+
+[deps]
+
+source_file="res://Scenes/Dialog/Scripts/First Try.dialogue"
+dest_files=["res://.godot/imported/First Try.dialogue-74d73affa66e5b97f6536d50005782b0.tres"]
+
+[params]
+
+defaults=true

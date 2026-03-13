@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://cbjk646bto5ii"]
+
+[ext_resource type="Script" uid="uid://bdt4drbbkbhjx" path="res://Scenes/Player/player.gd" id="1_jlvik"]
+[ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://icon.svg" id="1_uvnfx"]
+[ext_resource type="Script" uid="uid://0ca5ngt08xr8" path="res://Scenes/Player/flip_node.gd" id="2_gk6dx"]
+[ext_resource type="Script" uid="uid://bw6ii76o667rr" path="res://Scenes/Player/FSM/fsm.gd" id="2_xpcdj"]
+[ext_resource type="Script" uid="uid://bget1wd04i7de" path="res://Scenes/Player/FSM/idle.gd" id="3_mtuoh"]
+[ext_resource type="Script" uid="uid://cwnmqj8qabw3d" path="res://Scenes/Player/FSM/walk.gd" id="4_0u5uq"]
+[ext_resource type="Script" uid="uid://v8p4b18esw7k" path="res://Scenes/Player/animated_sprite_2d.gd" id="4_jhyir"]
+[ext_resource type="Script" uid="uid://th1f1fg7ibmq" path="res://Scenes/Player/FSM/jump.gd" id="5_jlvik"]
+[ext_resource type="Script" uid="uid://ca4phv7pfrvw4" path="res://Scenes/Player/gpu_particles_2d.gd" id="5_oikmp"]
+[ext_resource type="Script" uid="uid://efel7ltq5a22" path="res://Scenes/Player/FSM/tied.gd" id="6_gk6dx"]
+[ext_resource type="Script" uid="uid://d38ttn03wqvq7" path="res://Scenes/Player/FSM/struggle.gd" id="7_jhyir"]
+[ext_resource type="Script" uid="uid://db0u6v4mbyee3" path="res://Scenes/Player/FSM/fall.gd" id="11_7g0yx"]
+[ext_resource type="Script" uid="uid://265amuh82jal" path="res://Scenes/Player/inventory.gd" id="11_74mp2"]
+[ext_resource type="Script" uid="uid://cxmv8dmej47l5" path="res://Scenes/Player/land.gd" id="12_dey5f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3d8c"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xpcdj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uvnfx")
+}],
+"loop": true,
+"name": &"FALL",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3d8c")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uvnfx")
+}],
+"loop": true,
+"name": &"JUMP",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uvnfx")
+}],
+"loop": true,
+"name": &"LAND",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uvnfx")
+}],
+"loop": true,
+"name": &"TIED",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uvnfx")
+}],
+"loop": true,
+"name": &"WALK",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mtuoh"]
+radius = 64.0
+height = 128.0
+
+[sub_resource type="Gradient" id="Gradient_7g0yx"]
+offsets = PackedFloat32Array(0, 0.33529413, 0.7647059, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dey5f"]
+gradient = SubResource("Gradient_7g0yx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jhyir"]
+particle_flag_disable_z = true
+angle_min = -226.5
+angle_max = 145.6
+direction = Vector3(0, -1, 0)
+initial_velocity_max = 136.75
+gravity = Vector3(0, 98, 0)
+scale_min = 3.0
+scale_max = 7.0
+color_ramp = SubResource("GradientTexture1D_dey5f")
+
+[node name="Player" type="CharacterBody2D" unique_id=515562046 node_paths=PackedStringArray("sprite", "flipnode", "particles", "items") groups=["Player"]]
+script = ExtResource("1_jlvik")
+sprite = NodePath("FlipNode/AnimatedSprite2D")
+flipnode = NodePath("FlipNode")
+particles = NodePath("GPUParticles2D")
+items = NodePath("Inventory")
+
+[node name="FlipNode" type="Node2D" parent="." unique_id=1665047600]
+script = ExtResource("2_gk6dx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FlipNode" unique_id=320623561]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_xpcdj")
+animation = &"WALK"
+script = ExtResource("4_jhyir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=580847581]
+shape = SubResource("CapsuleShape2D_mtuoh")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1143817085]
+position = Vector2(0, 57)
+emitting = false
+amount = 12
+sub_emitter = NodePath(".")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_jhyir")
+script = ExtResource("5_oikmp")
+
+[node name="Inventory" type="Node2D" parent="." unique_id=116993919]
+script = ExtResource("11_74mp2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2139528565]
+position_smoothing_enabled = true
+
+[node name="FSM" type="Node" parent="." unique_id=2049216050 node_paths=PackedStringArray("default_state")]
+script = ExtResource("2_xpcdj")
+default_state = NodePath("FREE/IDLE")
+
+[node name="FREE" type="Node" parent="FSM" unique_id=803289270]
+
+[node name="IDLE" type="Node" parent="FSM/FREE" unique_id=1516973695]
+script = ExtResource("3_mtuoh")
+
+[node name="WALK" type="Node" parent="FSM/FREE" unique_id=22974871]
+script = ExtResource("4_0u5uq")
+
+[node name="JUMP" type="Node" parent="FSM/FREE" unique_id=1744312748]
+script = ExtResource("5_jlvik")
+
+[node name="FALL" type="Node" parent="FSM/FREE" unique_id=1133280995]
+script = ExtResource("11_7g0yx")
+
+[node name="LAND" type="Node" parent="FSM/FREE" unique_id=799325005]
+script = ExtResource("12_dey5f")
+
+[node name="TIED" type="Node" parent="FSM" unique_id=277606487]
+script = ExtResource("6_gk6dx")
+
+[node name="STRUGGLE" type="Node" parent="FSM" unique_id=121418477]
+script = ExtResource("7_jhyir")
